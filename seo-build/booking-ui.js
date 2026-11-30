@@ -1,6 +1,7 @@
 const { VILLAS, wa, optimizedImage } = require('./data');
-const FEATURED_IDS = ['nile-view-2', 'nile-view-luxury-2'];
+const FEATURED_IDS = ['nile-view-1', 'nile-view-2'];
 const FEATURED_COPY = {
+  'nile-view-1': { name: 'Nile View 1', cover: 'optimized-assets/villa-originals/nile-view-1/02.webp', alt: 'Shared pool and lawn at Royal Nile Villas with hot-air balloons rising over the West Bank', kicker: 'Direct pool access · Ground floor', text: 'Step from your door to the 14-metre pool. A ground-floor home with a queen-and-twin layout and garden and mountain views.' },
   'nile-view-luxury-2': { name: 'Luxury Nile View 2', cover: 'villa-assets/imagen-enhanced/nile-view-luxury-2/03-balcony-nile-pool.png', alt: 'Balcony looking over the pool and palms to the Nile at Luxury Nile View 2', kicker: 'Private terrace · Two bathrooms', text: 'Two queen bedrooms, two bathrooms and a private second-floor terrace with views over the pool and garden to the Nile. A guest favourite for sunsets.' },
   'nile-view-2': { name: 'Nile View 2', cover: 'optimized-assets/villa-originals/nile-view-2/05.webp', alt: 'Shared pool and Nile-side garden at Royal Nile Villas', kicker: 'Poolside living · Ground floor', text: 'A relaxed ground-floor home with a queen-and-twin layout and direct access to the shared pool.' },
 };
