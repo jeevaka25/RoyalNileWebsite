@@ -108,7 +108,7 @@ for p in [p for p in ROOT.rglob('*.html') if 'redesign/redesign.css' in p.read_t
    links=[('luxor-total-solar-eclipse-2027','Eclipse date, local times and duration'),('where-to-stay-luxor-solar-eclipse-2027','Choose your eclipse accommodation'),('luxor-eclipse-2027-tour-itinerary','Arrange your days around the eclipse')]
    html='<nav class="seo-related" aria-label="Eclipse planning" data-seo-added>'+''.join(f'<a href="/egypt-travel-guide/{i}/">{l}</a>' for i,l in links if i!=slug)+'<a href="/tours/luxor-solar-eclipse-2027-package">Luxor eclipse 2027 accommodation package</a></nav>'
    body.insert(0,frag(html))
-   titles={'luxor-total-solar-eclipse-2027':'Luxor Eclipse 2027: Times & Where to Watch | Royal Nile','where-to-stay-luxor-solar-eclipse-2027':'Luxor Eclipse 2027 Hotels & Where to Stay | Royal Nile','luxor-eclipse-2027-tour-itinerary':'Luxor Eclipse 2027: Five-Day Itinerary | Royal Nile'}
+   titles={'luxor-total-solar-eclipse-2027':'Luxor Eclipse 2027: Times & Where to Watch | Royal Nile','where-to-stay-luxor-solar-eclipse-2027':'Luxor Hotels for the August 2027 Eclipse: Where to Stay','luxor-eclipse-2027-tour-itinerary':'Luxor Eclipse 2027: Five-Day Itinerary | Royal Nile'}
    meta(s,titles[slug])
    if slug=='luxor-total-solar-eclipse-2027':
     desc='Totality in Luxor on 2 August 2027 peaks near 13:05 and lasts about 6m 22s. Local times, viewing spots, heat planning and where to stay.';meta(s,description=desc)

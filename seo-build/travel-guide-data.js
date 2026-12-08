@@ -252,8 +252,8 @@ const ARTICLES = [
   },
   {
     slug: 'where-to-stay-luxor-solar-eclipse-2027',
-    title: 'Where to Stay in Luxor for the 2027 Solar Eclipse: West Bank, East Bank or Nile Cruise?',
-    description: 'Where to stay in Luxor for the August 2, 2027 total solar eclipse, comparing West Bank villas, East Bank hotels, cruises and viewing logistics.',
+    title: 'Where to Stay in Luxor for the August 2027 Eclipse: Hotels, Villas or a Nile Cruise?',
+    description: 'Luxor hotels for the 2 August 2027 total solar eclipse: East Bank hotels, West Bank villas or a Nile cruise, and how to book before rooms sell out.',
     dek: 'For August 2, 2027, accommodation is not merely a bed. It is your heat refuge, transport base and protection against event-day disruption.',
     image: '/optimized-assets/travel-guide/luxor-eclipse-villa-2027.webp',
     readTime: '11 min read',
