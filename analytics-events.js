@@ -1,6 +1,14 @@
 /* Contact handoffs are intent, not received enquiries or completed bookings.
    Only authored page/CTA identifiers are sent; never message or form values. */
 (function () {
+  // Google Ads conversion actions (account 391-718-0752). The Google tag container that loads
+  // G-12JHJ887DG also carries the AW-18621808885 destination, so no extra config line is needed.
+  // Like the Meta Lead, these are contact intent, not received enquiries or bookings.
+  var GOOGLE_ADS_CONVERSIONS = {
+    whatsapp_click: 'AW-18621808885/doc6CLzn_8sdEPWBya9F',
+    airbnb_click: 'AW-18621808885/L0fcCL_n_8sdEPWBya9F',
+    booking_click: 'AW-18621808885/aVcoCLro_8sdEPWBya9F'
+  };
   function context(anchor, mode, tourName) {
     var section = anchor && anchor.closest ? anchor.closest('section, header, nav, footer') : null;
     var attr = function (name) { return anchor && anchor.getAttribute ? anchor.getAttribute(name) : null; };
@@ -14,7 +22,10 @@
   function track(eventName, host, details) {
     if (typeof window !== 'undefined' && window.siteAnalyticsExcluded) return;
     details.destination_host = host;
-    if (typeof gtag === 'function') gtag('event', eventName, details);
+    if (typeof gtag === 'function') {
+      gtag('event', eventName, details);
+      if (GOOGLE_ADS_CONVERSIONS[eventName]) gtag('event', 'conversion', { send_to: GOOGLE_ADS_CONVERSIONS[eventName] });
+    }
     if (typeof fbq === 'function') {
       fbq('trackCustom', eventName, details);
       // Preserve established campaign optimization; this Lead remains contact intent.

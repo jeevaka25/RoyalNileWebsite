@@ -57,7 +57,7 @@ for (const page of PAGES) {
   assert.ok(read('sitemap.xml').includes(`<loc>${ORIGIN}${page.frPath}</loc>`), page.fr + ' missing from sitemap');
   // 3. Same tracking as the English page.
   assert.equal((fr.match(new RegExp(`fbq\\('init','${SITE.metaPixel}'\\)`, 'g')) || []).length, 1, page.fr + ' pixel');
-  assert.ok(fr.includes('src="/analytics-events.js?v=20261004-context"'), page.fr + ' analytics');
+  assert.ok(fr.includes('src="/analytics-events.js?v=20261214-gads"'), page.fr + ' analytics');
 
   const F = parts(fr), E = parts(en);
   // 4. No English left: no French-page text that also appears as English text on the original,
