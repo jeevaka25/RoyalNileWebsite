@@ -11,5 +11,6 @@
   if (!excluded) return;
   window['ga-disable-G-12JHJ887DG'] = true;
   window['ga-disable-G-RWPKYR0C8J'] = true;
+  window['ga-disable-AW-18621808885'] = true;
   window.fbq = function () {};
 })();

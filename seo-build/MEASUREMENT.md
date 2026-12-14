@@ -27,3 +27,14 @@ Earn references through actual accommodation/tour partners, relevant travel publ
 
 ## French pages (November 2026)
 The /fr/ homepage, /fr/villas/, /fr/tours/, the eight /fr/villas/ apartment pages, the /fr/tours/ tour pages and /fr/restaurant.html are built from the English pages by `seo-build/fr/build-fr.js` (see `seo-build/fr/README.md`). They load the same pixel and `analytics-events.js`, so their Lead and click events match the English site; `page_path` starts with `/fr/`, which is how to separate French traffic in GA4 and Meta. Rebuild them after any change to the English homepage, apartment, tour or restaurant pages.
+
+## Google Ads conversions (December 2026)
+Google Ads account 391-718-0752 (destination `AW-18621808885`) is attached to the site's existing Google tag container (the one loaded as `gtag/js?id=G-12JHJ887DG`), so pages need no extra `config` line. `analytics-events.js` sends one Google Ads `conversion` immediately after the GA4 event for the same three intent clicks that fire the Meta `Lead`:
+
+| Click | Conversion action | send_to |
+|---|---|---|
+| `whatsapp_click` (links and tour-form handoff) | EVT - WhatsApp click (Contact) | `AW-18621808885/doc6CLzn_8sdEPWBya9F` |
+| `airbnb_click` (listing links only, never host-profile links) | EVT - Airbnb click (Outbound click) | `AW-18621808885/L0fcCL_n_8sdEPWBya9F` |
+| `booking_click` | EVT - Booking.com click (Outbound click) | `AW-18621808885/aVcoCLro_8sdEPWBya9F` |
+
+Each action counts one conversion per ad click, with a 30-day click window and a flat value of USD 1 (a counting placeholder, not revenue). Like the Meta Lead, these are contact intent, not received enquiries or bookings. `/?analytics_test=1` also disables `AW-18621808885`. The consent banner is still cosmetic (see SECURITY-CHANGELOG.md), so it doesn't gate these conversions either. The checks in `verify.js`, `verify-pixel.js` and `verify-analytics-context.js` assert the exact send_to for each click type.
